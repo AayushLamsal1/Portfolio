@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aayush Lamsal</title>
+<meta name="claude:search" content="Personal portfolio website of Aayush Lamsal, a computer science student. A white and light grey page with green accents and a section holding a CPU scheduling chart you can switch between three algorithms, then projects in physics simulation, robotics firmware and machine learning, with GitHub and LinkedIn links.">
+<meta name="description" content="Aayush Lamsal is a computer science student building simulators, robot firmware and machine learning projects in Python and C++.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="wrap top">
+  <a class="home" href="#top">Aayush Lamsal</a>
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a class="button" href="#contact">Contact me</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  
+  <section class="wrap intro" id="about">
+    <div>
+      <h1>Hi, I'm Aayush Lamsal, a computer science student.</h1>
+      <p>I'm curious about AI and efficient algorithms, and I learn by building small projects. Right now I'm working on Robotics  and machine learning with Python.</p>
+      <p class="links">
+        <a class="button" href="https://github.com/AayushLamsal1"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+        <a class="button plain" href="https://www.linkedin.com/in/aayush-lamsal/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+      </p>
+    </div>
+  
+    <div class="photo" role="img" aria-label="Aayush Lamsal">AL</div>
+  </section>
+
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <h2>My projects</h2>
+      <div class="feature">
+        <h3>CPU Scheduling Simulator</h3>
+        <p>A desktop app that shows how an operating system shares one processor. Enter your processes, pick from six algorithms, and read the result as a Gantt chart with waiting, turnaround and response times.</p>
+      </div>
+
+      <div class="sim">
+        <input type="radio" name="algo" id="fcfs">
+        <input type="radio" name="algo" id="rr" checked>
+        <input type="radio" name="algo" id="sjf">
+
+        <div class="tabs">
+          <label for="fcfs">First come, first served</label>
+          <label for="rr">Round robin</label>
+          <label for="sjf">Shortest job first</label>
+        </div>
+
+        <div class="chart c-fcfs">
+          <div class="row"><b>P1</b><div class="lane"><i class="run" style="grid-column:1/6"></i></div></div>
+          <div class="row"><b>P2</b><div class="lane"><i class="wait" style="grid-column:2/9"></i><i class="run" style="grid-column:6/9"></i></div></div>
+          <div class="row"><b>P3</b><div class="lane"><i class="wait" style="grid-column:3/15"></i><i class="run" style="grid-column:9/15"></i></div></div>
+          <div class="row"><b>P4</b><div class="lane"><i class="wait" style="grid-column:5/17"></i><i class="run" style="grid-column:15/17"></i></div></div>
+          <p class="result"><strong>5.00</strong> average wait. Simple, but the short job P4 waits behind everyone.</p>
+        </div>
+
+        <div class="chart c-rr">
+          <div class="row"><b>P1</b><div class="lane"><i class="wait" style="grid-column:1/15"></i><i class="run" style="grid-column:1/3"></i><i class="run" style="grid-column:7/9"></i><i class="run" style="grid-column:14/15"></i></div></div>
+          <div class="row"><b>P2</b><div class="lane"><i class="wait" style="grid-column:2/12"></i><i class="run" style="grid-column:3/5"></i><i class="run" style="grid-column:11/12"></i></div></div>
+          <div class="row"><b>P3</b><div class="lane"><i class="wait" style="grid-column:3/17"></i><i class="run" style="grid-column:5/7"></i><i class="run" style="grid-column:12/14"></i><i class="run" style="grid-column:15/17"></i></div></div>
+          <div class="row"><b>P4</b><div class="lane"><i class="wait" style="grid-column:5/11"></i><i class="run" style="grid-column:9/11"></i></div></div>
+          <p class="result"><strong>7.00</strong> average wait. Everyone gets a turn early, but finishing takes longer.</p>
+        </div>
+
+        <div class="chart c-sjf">
+          <div class="row"><b>P1</b><div class="lane"><i class="wait" style="grid-column:1/11"></i><i class="run" style="grid-column:1/2"></i><i class="run" style="grid-column:7/11"></i></div></div>
+          <div class="row"><b>P2</b><div class="lane"><i class="run" style="grid-column:2/5"></i></div></div>
+          <div class="row"><b>P3</b><div class="lane"><i class="wait" style="grid-column:3/17"></i><i class="run" style="grid-column:11/17"></i></div></div>
+          <div class="row"><b>P4</b><div class="lane"><i class="run" style="grid-column:5/7"></i></div></div>
+          <p class="result"><strong>3.25</strong> average wait. The lowest of the three, paid for by the longest job, P3.</p>
+        </div>
+
+        <p class="key"><i class="run"></i> Running <i class="wait"></i> Waiting <span>Output from the simulator for four sample processes over 16 time units. Round robin uses a quantum of 2, and shortest job first is preemptive.</span></p>
+      </div>
+
+      <p class="foot"><span>Python and Tkinter, with 86 tests</span> <a href="https://github.com/AayushLamsal1/Os_Project"><i class="fa-brands fa-github" aria-hidden="true"></i>View the simulator on GitHub</a></p>
+    </div>
+  </section>
+
+  <!-- Other projects -->
+  <section class="wrap work" aria-label="More projects">
+
+    <article>
+      <svg viewBox="0 0 480 300" role="img" aria-label="A ball following a curved path from launch to landing, with its range marked along the ground">
+        <path class="faint" d="M40 250H440"/>
+        <path class="dash" d="M60 236Q240 -120 420 236"/>
+        <circle class="ghost" cx="150" cy="103" r="14"/>
+        <circle class="solid ball" r="14"/>
+        <circle class="ghost" cx="330" cy="103" r="14"/>
+        <path class="line" d="M60 236L95 173M95 173l-13 9M95 173l1 16"/>
+        <path class="line" d="M60 268H420M60 261v14M420 261v14"/>
+        <text x="240" y="291" text-anchor="middle">range</text>
+        <text x="106" y="176">velocity</text>
+      </svg>
+      <div>
+        <h3>2D Physics Engine</h3>
+        <p>A sandbox for high school students to see the physics they are taught. Drop in circles, rectangles and triangles, set their velocity, mass and elasticity, then press Run and trace the path.</p>
+        <p class="foot"><span>C++, SFML and TGUI</span> <a href="https://github.com/AayushLamsal1/Physics_____Engine"><i class="fa-brands fa-github" aria-hidden="true"></i>View the engine on GitHub</a></p>
+      </div>
+    </article>
+
+    <article>
+      <svg viewBox="0 0 480 300" role="img" aria-label="Control loop: a target angle goes to the PID controller, then the motor, and an encoder feeds the measured angle back">
+        <path class="line" d="M24 110H78M178 110H206M306 110H334M434 110H462V230H306M206 230H128V146"/>
+        <path class="flow" d="M24 110H78M178 110H206M306 110H334M434 110H462V230H306M206 230H128V146"/>
+        <path class="line" d="M70 104l8 6-8 6M198 104l8 6-8 6M326 104l8 6-8 6M314 224l-8 6 8 6M122 154l6-8 6 8"/>
+        <rect class="solid" x="78" y="74" width="100" height="72"/>
+        <rect class="box" x="206" y="74" width="100" height="72"/>
+        <rect class="box" x="334" y="74" width="100" height="72"/>
+        <rect class="box" x="206" y="194" width="100" height="72"/>
+        <text class="on" x="128" y="116" text-anchor="middle">PID</text>
+        <text x="256" y="116" text-anchor="middle">Motor</text>
+        <text x="384" y="116" text-anchor="middle">Gripper</text>
+        <text x="256" y="236" text-anchor="middle">Encoder</text>
+        <text x="24" y="60">target angle</text>
+        <text x="138" y="184">measured</text>
+      </svg>
+      <div>
+        <h3>Robot Gripper Firmware</h3>
+        <p>Embedded code for a motor-driven gripper on an STM32F103. It is designed to read the joint angle from an AS5600 magnetic encoder and use a PID controller to reach a target position. Still in progress.</p>
+        <p class="foot"><span>C++ and C, with STM32 HAL and CMake</span> <a href="https://github.com/AayushLamsal1/gripper"><i class="fa-brands fa-github" aria-hidden="true"></i>View the firmware on GitHub</a></p>
+      </div>
+    </article>
+
+    <article>
+      <svg viewBox="0 0 480 300" role="img" aria-label="Four daily habits, study hours, focus, sleep and phone use, combine into one productivity score">
+        <path class="line" d="M170 50C260 50 250 150 330 150M170 117C250 117 260 150 330 150M170 183C250 183 260 150 330 150M170 250C260 250 250 150 330 150"/>
+        <path class="flow" d="M170 50C260 50 250 150 330 150M170 117C250 117 260 150 330 150M170 183C250 183 260 150 330 150M170 250C260 250 250 150 330 150"/>
+        <circle class="solid" cx="380" cy="150" r="50"/>
+        <text class="on" x="380" y="156" text-anchor="middle">Score</text>
+        <text x="158" y="56" text-anchor="end">Study hours</text>
+        <text x="158" y="123" text-anchor="end">Focus</text>
+        <text x="158" y="189" text-anchor="end">Sleep</text>
+        <text x="158" y="256" text-anchor="end">Phone use</text>
+      </svg>
+      <div>
+        <h3>Student Productivity Tracker</h3>
+        <p>A web app where students log their day and get a productivity score. The score comes from a linear regression model trained on a dataset of 20,000 student records. Built with Aaditya Raj Uprety.</p>
+        <p class="foot"><span>Python, Flask, SQLite and scikit-learn</span> <a href="https://github.com/AayushLamsal1/fdsproject"><i class="fa-brands fa-github" aria-hidden="true"></i>View the tracker on GitHub</a></p>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Skills -->
+  <section class="wrap skills" id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <div><dt>Languages</dt><dd>Python, C++, C, HTML and CSS</dd></div>
+      <div><dt>Data and web</dt><dd>scikit-learn, pandas, NumPy, Flask, SQLite</dd></div>
+      <div><dt>Graphics and hardware</dt><dd>SFML, TGUI, Tkinter, STM32</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<!-- Contact -->
+<footer id="contact">
+  <div class="wrap end">
+    <h2>Working on something similar? Say hello.</h2>
+    <p>
+      <a href="https://www.linkedin.com/in/aayush-lamsal/"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>Message me on LinkedIn</a>
+      <a href="https://github.com/AayushLamsal1"><i class="fa-brands fa-github" aria-hidden="true"></i>See all my code on GitHub</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
